@@ -28,6 +28,8 @@ export default function Authentication() {
 
   const [open, setOpen] = React.useState(false);
 
+  
+
   return (
     <ThemeProvider theme={defaultTheme}>
       <Grid container component="main" sx={{ height: '100vh' }}>
@@ -76,6 +78,7 @@ export default function Authentication() {
                 label="Full Name"
                 name="username"
                 autoFocus
+                onChange={(e)=>setName(e.target.value)}
               />:<></> }
               
               <TextField
@@ -86,6 +89,7 @@ export default function Authentication() {
                 label="Username"
                 name="username"
                 autoFocus
+                onChange={(e)=>setUsername(e.target.value)}
               />
               <TextField
                 margin="normal"
@@ -94,7 +98,7 @@ export default function Authentication() {
                 name="password"
                 label="Password"
                 type="password"
-                id="password"
+                onChange={(e)=>setPassword(e.target.value)}
               />
               <FormControlLabel
                 control={<Checkbox value="remember" color="primary" />}
