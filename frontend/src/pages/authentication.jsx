@@ -68,6 +68,16 @@ export default function Authentication() {
 
 
             <Box component="form" noValidate sx={{ mt: 1 }}>
+              {formState == 1 ? <TextField
+                margin="normal"
+                required
+                fullWidth
+                id="username"
+                label="Full Name"
+                name="username"
+                autoFocus
+              />:<></> }
+              
               <TextField
                 margin="normal"
                 required
