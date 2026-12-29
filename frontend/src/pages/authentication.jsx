@@ -17,6 +17,17 @@ const defaultTheme = createTheme();
 
 export default function Authentication() {
 
+
+  const [username, setUsername] = React.useState();
+  const [password, setPassword] = React.useState();
+  const [name, setName] = React.useState();
+  const [error, setError] = React.useState();
+  const [messages, setMesssages] = React.useState();
+  
+  const [formState, setFormState] = React.useState(0);
+
+  const [open, setOpen] = React.useState(false);
+
   return (
     <ThemeProvider theme={defaultTheme}>
       <Grid container component="main" sx={{ height: '100vh' }}>
@@ -48,9 +59,14 @@ export default function Authentication() {
             <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
               <LockOutlinedIcon />
             </Avatar>
-            <Typography component="h1" variant="h5">
-              Sign in
-            </Typography>
+
+
+            <div>
+              <Button variant={formState==0 ? "contained": ""} onClick={() => {setFormState(0)}}>Sign In</Button>
+              <Button variant={formState==1 ? "contained": ""} onClick={() => {setFormState(1)}}>Sign Up</Button>
+            </div>
+
+
             <Box component="form" noValidate sx={{ mt: 1 }}>
               <TextField
                 margin="normal"
