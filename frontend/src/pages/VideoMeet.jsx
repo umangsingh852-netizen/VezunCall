@@ -33,9 +33,21 @@ export default function VideoMeetComponent() {
     let[askForUsername, setAskForUsername] = useState(true);
     let[username, setUsername] = useState("");
 
+    const videoRef = useRef([]);
+    let [videos, setVideos] = useState([]);
+
 
 
   return (
-    <div>VideoMeetComponent</div>
-  )
+        <div>
+            {askForUsername === true ?
+            
+                <div>
+                    
+                </div> : <></>
+        }
+
+        </div>
+
+    )
 }
