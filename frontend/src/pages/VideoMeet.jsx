@@ -38,26 +38,45 @@ export default function VideoMeetComponent() {
     const videoRef = useRef([]);
     let [videos, setVideos] = useState([]);
 
-    const getPermissions = async( => {
-        try{
-            const videoPermission = await navigator.mediaDevices.getUserMedia({video: true})
-            if (videoPermission) {
-                setVideoAvailable(true);
-            } else {
-                setVideoAvailable(false);
-            }
+    const getPermissions = async () => {
+    try {
+        const videoPermission = await navigator.mediaDevices.getUserMedia({
+            video: true
+        });
 
-            const audioPermission = await navigator.mediaDevices.getUserMedia({audio: true})
-            if (audioPermission) {
-                setAudioAvailable(true);
-            } else {
-                setAudioAvailable(false);
-            }
-
-        } catch{
-
+        if (videoPermission) {
+            setVideoAvailable(true);
+        } else {
+            setVideoAvailable(false);
         }
-    });
+
+        // Stop the camera tracks after checking permission
+        videoPermission.getTracks().forEach(track => track.stop());
+
+
+        const audioPermission = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        if (audioPermission) {
+            setAudioAvailable(true);
+        } else {
+            setAudioAvailable(false);
+        }
+
+        if(navigator.mediaDevices.getDisplayMedia){
+            setScreenAvailable(true);
+        }else{
+            setScreenAvailable(false);
+        }
+
+        // Stop the microphone tracks after checking permission
+        audioPermission.getTracks().forEach(track => track.stop());
+
+    } catch (err) {
+        console.log("Permission error:", err);
+    }
+};
     
     useEffect(() => {
         getPermissions();
