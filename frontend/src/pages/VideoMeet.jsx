@@ -53,7 +53,7 @@ export default function VideoMeetComponent() {
                 <Button variant="contained">Connect</Button>
 
                 <div>
-                    {/* <video ref={localVideoRef} autoPlay muted></video> */}
+                    <video ref={localVideoRef} autoPlay muted></video>
                 </div>
 
 
