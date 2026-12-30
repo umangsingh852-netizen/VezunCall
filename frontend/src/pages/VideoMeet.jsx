@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-
+import React, { useRef, useState } from 'react';
+import "../styles/videoComponent.css";
 
 const server_url = "http://localhost:8000";
 
@@ -43,7 +43,9 @@ export default function VideoMeetComponent() {
             {askForUsername === true ?
             
                 <div>
+
                     
+
                 </div> : <></>
         }
 
