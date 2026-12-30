@@ -1,5 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import "../styles/videoComponent.css";
+import TextField from '@mui/material/TextField';
+import { Button } from '@mui/material';
 
 const server_url = "http://localhost:8000";
 
@@ -36,7 +38,9 @@ export default function VideoMeetComponent() {
     const videoRef = useRef([]);
     let [videos, setVideos] = useState([]);
 
+    useEffect(() => {
 
+    }, [])
 
   return (
         <div>
@@ -44,7 +48,14 @@ export default function VideoMeetComponent() {
             
                 <div>
 
-                    
+                <h2>Enter into Lobby</h2>
+                <TextField id="outlined-basic" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" /> 
+                <Button variant="contained">Connect</Button>
+
+                <div>
+                    {/* <video ref={localVideoRef} autoPlay muted></video> */}
+                </div>
+
 
                 </div> : <></>
         }
