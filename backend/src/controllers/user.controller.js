@@ -3,33 +3,55 @@ import {User} from "../models/user.model.js";
 import bcrypt, {hash} from "bcrypt";
 import crypto from "crypto";
 
+
 const login = async(req, res) => {
 
-    const {username, password} = req.body;
+    const { username, password } = req.body;
 
-    if(!username || !password){
-        return res.status(400).json({message: "Please Provide"})
+    if (!username || !password) {
+        return res.status(400).json({
+            message: "Please Provide Username and Password"
+        });
     }
-    
-    try{
-        const user = await User.findOne({username});
-        if(!user){
-            return res.status(httpStatus.NOT_FOUND).json({message: "User not found"})
+
+    try {
+
+        const user = await User.findOne({ username });
+
+        if (!user) {
+            return res.status(httpStatus.NOT_FOUND).json({
+                message: "User not found"
+            });
         }
 
-        if(await bcrypt.compare(password, user.password)){
-            let token = crypto.randomBytes(20).toString("hex"); 
+        if (await bcrypt.compare(password, user.password)) {
+
+            let token = crypto.randomBytes(20).toString("hex");
 
             user.token = token;
             await user.save();
-            return res.status(httpStatus.OK).json({token:token});
+
+            return res.status(httpStatus.OK).json({
+                token: token
+            });
+
+        } else {
+
+            return res.status(httpStatus.UNAUTHORIZED).json({
+                message: "Incorrect password"
+            });
+
         }
-    } catch (e) {
-    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
-        message: `Something went wrong ${e.message}`
-    });
+
+    } catch(e) {
+
+        return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
+            message: `Something went wrong ${e.message}`
+        });
+
+    }
 }
-}
+
 
 const register = async (req, res) => {
     const  {name, username, password} = req.body;
