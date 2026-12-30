@@ -17,7 +17,7 @@ const login = async(req, res) => {
             return res.status(httpStatus.NOT_FOUND).json({message: "User not found"})
         }
 
-        if(bcrypt.compare(password, user.password)){
+        if(await bcrypt.compare(password, user.password)){
             let token = crypto.randomBytes(20).toString("hex"); 
 
             user.token = token;
