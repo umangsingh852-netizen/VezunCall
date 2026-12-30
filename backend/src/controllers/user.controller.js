@@ -24,9 +24,11 @@ const login = async(req, res) => {
             await user.save();
             return res.status(httpStatus.OK).json({token:token});
         }
-    } catch(e){
-        return res.status(500).json({message: `Something went wrong ${e}`})
-    }
+    } catch (e) {
+    return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({
+        message: `Something went wrong ${e.message}`
+    });
+}
 }
 
 const register = async (req, res) => {

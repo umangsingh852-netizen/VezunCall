@@ -26,7 +26,7 @@ export const AuthProvider = ({children}) => {
                 username: username,
                 password: password,
             })
-            if(request.status == httpStatus.CREATED){
+            if(request.status === httpStatus.CREATED){
                 return request.data.message;
             }
         } catch(err){
@@ -41,7 +41,6 @@ export const AuthProvider = ({children}) => {
                 password: password
             });
 
-            console.log(username, password)
             console.log(request.data)
 
             if (request.status === httpStatus.OK) {

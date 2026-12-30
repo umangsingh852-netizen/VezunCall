@@ -27,7 +27,7 @@ export default function Authentication() {
   const [name, setName] = React.useState();
   const [error, setError] = React.useState();
   const [message, setMessage] = React.useState();
-  
+
   const [formState, setFormState] = React.useState(0);
 
   const [open, setOpen] = React.useState(false);
@@ -35,30 +35,32 @@ export default function Authentication() {
   const { handleRegister, handleLogin } = React.useContext(AuthContext);
 
   let handleAuth = async () => {
-        try {
-            if (formState === 0) {
+    try {
+      if (formState === 0) {
 
-                let result = await handleLogin(username, password)
+        let result = await handleLogin(username, password)
 
 
-            }
-            if (formState === 1) {
-                let result = await handleRegister(name, username, password);
-                console.log(result);
-                setUsername("");
-                setMessage(result);
-                setOpen(true);
-                setError("")
-                setFormState(0)
-                setPassword("")
-            }
-        } catch (err) {
+      }
+      if (formState === 1) {
+        let result = await handleRegister(name, username, password);
+        console.log(result);
+        setUsername("");
+        setMessage(result);
+        setOpen(true);
+        setError("")
+        setFormState(0)
+        setPassword("")
+      }
+    } catch (err) {
+      console.log("Authentication Error:", err);
+      console.log("Backend Response:", err.response?.data);
 
-            console.log(err);
-            let message = (err.response.data.message);
-            setError(message);
-        }
+      const message = err.response?.data?.message || "Something went wrong";
+
+      setError(message);
     }
+  }
 
 
 
@@ -96,8 +98,8 @@ export default function Authentication() {
 
 
             <div>
-              <Button variant={formState==0 ? "contained": ""} onClick={() => {setFormState(0)}}>Sign In</Button>
-              <Button variant={formState==1 ? "contained": ""} onClick={() => {setFormState(1)}}>Sign Up</Button>
+              <Button variant={formState == 0 ? "contained" : ""} onClick={() => { setFormState(0) }}>Sign In</Button>
+              <Button variant={formState == 1 ? "contained" : ""} onClick={() => { setFormState(1) }}>Sign Up</Button>
             </div>
 
 
@@ -110,9 +112,9 @@ export default function Authentication() {
                 label="Full Name"
                 name="username"
                 autoFocus
-                onChange={(e)=>setName(e.target.value)}
-              />:<></> }
-              
+                onChange={(e) => setName(e.target.value)}
+              /> : <></>}
+
               <TextField
                 margin="normal"
                 required
@@ -121,7 +123,7 @@ export default function Authentication() {
                 label="Username"
                 name="username"
                 autoFocus
-                onChange={(e)=>setUsername(e.target.value)}
+                onChange={(e) => setUsername(e.target.value)}
               />
               <TextField
                 margin="normal"
@@ -130,9 +132,9 @@ export default function Authentication() {
                 name="password"
                 label="Password"
                 type="password"
-                onChange={(e)=>setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
               />
-              <p style={{color:"red"}}>{error}</p>
+              <p style={{ color: "red" }}>{error}</p>
               <Button
                 type="button"
                 fullWidth
@@ -149,10 +151,10 @@ export default function Authentication() {
 
       <Snackbar
 
-                open={open}
-                autoHideDuration={4000}
-                message={message}
-            />
+        open={open}
+        autoHideDuration={4000}
+        message={message}
+      />
     </ThemeProvider>
   );
 }
