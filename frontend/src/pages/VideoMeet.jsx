@@ -38,8 +38,29 @@ export default function VideoMeetComponent() {
     const videoRef = useRef([]);
     let [videos, setVideos] = useState([]);
 
-    useEffect(() => {
+    const getPermissions = async( => {
+        try{
+            const videoPermission = await navigator.mediaDevices.getUserMedia({video: true})
+            if (videoPermission) {
+                setVideoAvailable(true);
+            } else {
+                setVideoAvailable(false);
+            }
 
+            const audioPermission = await navigator.mediaDevices.getUserMedia({audio: true})
+            if (audioPermission) {
+                setAudioAvailable(true);
+            } else {
+                setAudioAvailable(false);
+            }
+
+        } catch{
+
+        }
+    });
+    
+    useEffect(() => {
+        getPermissions();
     }, [])
 
   return (
