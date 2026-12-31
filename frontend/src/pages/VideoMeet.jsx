@@ -85,7 +85,7 @@ export default function VideoMeetComponent() {
         audioPermission.getTracks().forEach(track => track.stop());
 
     } catch (err) {
-        console.log("Error in Permission:", err);
+        console.log("Permission Error:", err);
     }
 };
     
