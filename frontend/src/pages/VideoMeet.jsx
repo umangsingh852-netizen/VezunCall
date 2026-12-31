@@ -93,6 +93,18 @@ export default function VideoMeetComponent() {
         getPermissions();
     }, [])
 
+    useEffect(() => {
+        if(video !== undefined && audio !== undefined){
+            getUserMedia();
+        }
+    }, [audio, video])
+
+    let getMedia = () => {
+        setVideo(videoAvailable);
+        setAudio(audioAvailable);
+        connectToSocketServer();
+    }
+
   return (
         <div>
             {askForUsername === true ?
