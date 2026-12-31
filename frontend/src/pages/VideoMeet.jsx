@@ -70,11 +70,22 @@ export default function VideoMeetComponent() {
             setScreenAvailable(false);
         }
 
+        if(videoAvailable || audioAvailable){
+            const userMediaStream = await navigator.mediaDevices.getUserMedia({video: videoAvailable, audio: audioAvailable});
+
+            if(userMediaStream){
+                window.localStream = userMediaStream;
+                if(localVideoRef.current){
+                    localVideoRef.current.srcObject = userMediaStream;
+                }
+            }
+        }
+
         // Stop the microphone tracks after checking permission
         audioPermission.getTracks().forEach(track => track.stop());
 
     } catch (err) {
-        console.log("Permission error:", err);
+        console.log("Error in Permission:", err);
     }
 };
     
