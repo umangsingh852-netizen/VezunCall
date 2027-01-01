@@ -9,9 +9,9 @@ var connections = {};
 
 const peerConfigConnections = {
     "iceServers": [
-        {"urls": "stun:stun.l.google.com:19302"}
+        { "urls": "stun:stun.l.google.com:19302" }
     ]
-}
+};
 
 export default function VideoMeetComponent() {
 
@@ -20,130 +20,161 @@ export default function VideoMeetComponent() {
 
     let localVideoRef = useRef();
 
-    let[videoAvailable, setVideoAvailable] = useState(true);
-    let[audioAvailable, setAudioAvailable] = useState(true);
+    let [videoAvailable, setVideoAvailable] = useState(true);
+    let [audioAvailable, setAudioAvailable] = useState(true);
 
-    let[video, setVideo] = useState();
-
-    let[audio, setAudio] = useState();
-    let[screen, setScreen] = useState();
-    let[showModal, setModal] = useState();
-    let[screenAvailable, setScreenAvailable] = useState();
-    let[messages, setMessages] = useState([]);
-    let[message, setMessage] = useState("");
-    let[newMessages, setNewMessages] = useState(0);
-    let[askForUsername, setAskForUsername] = useState(true);
-    let[username, setUsername] = useState("");
+    let [video, setVideo] = useState();
+    let [audio, setAudio] = useState();
+    let [screen, setScreen] = useState();
+    let [showModal, setModal] = useState();
+    let [screenAvailable, setScreenAvailable] = useState();
+    let [messages, setMessages] = useState([]);
+    let [message, setMessage] = useState("");
+    let [newMessages, setNewMessages] = useState(0);
+    let [askForUsername, setAskForUsername] = useState(true);
+    let [username, setUsername] = useState("");
 
     const videoRef = useRef([]);
     let [videos, setVideos] = useState([]);
 
     const getPermissions = async () => {
-    try {
-        const videoPermission = await navigator.mediaDevices.getUserMedia({
-            video: true
-        });
+        try {
+            const videoPermission = await navigator.mediaDevices.getUserMedia({
+                video: true
+            });
 
-        if (videoPermission) {
-            setVideoAvailable(true);
-        } else {
-            setVideoAvailable(false);
-        }
+            if (videoPermission) {
+                setVideoAvailable(true);
+            } else {
+                setVideoAvailable(false);
+            }
 
-        // Stop the camera tracks after checking permission
-        videoPermission.getTracks().forEach(track => track.stop());
+            videoPermission.getTracks().forEach(track => track.stop());
 
+            const audioPermission = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
 
-        const audioPermission = await navigator.mediaDevices.getUserMedia({
-            audio: true
-        });
+            if (audioPermission) {
+                setAudioAvailable(true);
+            } else {
+                setAudioAvailable(false);
+            }
 
-        if (audioPermission) {
-            setAudioAvailable(true);
-        } else {
-            setAudioAvailable(false);
-        }
+            audioPermission.getTracks().forEach(track => track.stop());
 
-        if(navigator.mediaDevices.getDisplayMedia){
-            setScreenAvailable(true);
-        }else{
-            setScreenAvailable(false);
-        }
+            if (navigator.mediaDevices.getDisplayMedia) {
+                setScreenAvailable(true);
+            } else {
+                setScreenAvailable(false);
+            }
 
-        if(videoAvailable || audioAvailable){
-            const userMediaStream = await navigator.mediaDevices.getUserMedia({video: videoAvailable, audio: audioAvailable});
+            if (videoAvailable || audioAvailable) {
+                const userMediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: videoAvailable,
+                    audio: audioAvailable
+                });
 
-            if(userMediaStream){
-                window.localStream = userMediaStream;
-                if(localVideoRef.current){
-                    localVideoRef.current.srcObject = userMediaStream;
+                if (userMediaStream) {
+                    window.localStream = userMediaStream;
+
+                    if (localVideoRef.current) {
+                        localVideoRef.current.srcObject = userMediaStream;
+                    }
                 }
             }
+
+        } catch (err) {
+            console.log("Permission Error:", err);
         }
+    };
 
-        // Stop the microphone tracks after checking permission
-        audioPermission.getTracks().forEach(track => track.stop());
-
-    } catch (err) {
-        console.log("Permission Error:", err);
-    }
-};
-    
     useEffect(() => {
         getPermissions();
-    }, [])
+    }, []);
 
     let getUserMediaSuccess = (stream) => {
         window.localStream = stream;
-    }
 
-    let GetUserMedia = () => {
-        if((video && videoAvailable) || (audio && audioAvailable)   ){
-            navigator.mediaDevices.getUserMedia({video: video, audio: audio })
-            .then((getUserMediaSuccess)=>{})
-            .then((stream)=>{})
-            .catch((e)=>{console.log(e)})
-    } else{
-        try {
-            let tracks = localVideoRef.current.srcObject.getTracks();
-            tracks.forEach(track => track.stop());
-        } catch (error) {
-            
+        if (localVideoRef.current) {
+            localVideoRef.current.srcObject = stream;
         }
-    }
+    };
+
+    let getUserMedia = () => {
+
+        if ((video && videoAvailable) || (audio && audioAvailable)) {
+
+            navigator.mediaDevices.getUserMedia({
+                video: video,
+                audio: audio
+            })
+                .then((stream) => {
+                    getUserMediaSuccess(stream);
+                })
+                .catch((e) => {
+                    console.log(e);
+                });
+
+        } else {
+            try {
+                let tracks = localVideoRef.current.srcObject.getTracks();
+
+                tracks.forEach(track => track.stop());
+
+            } catch (error) {
+                console.log(error);
+            }
+        }
+    };
 
     useEffect(() => {
-        if(video !== undefined && audio !== undefined){
+        if (video !== undefined && audio !== undefined) {
             getUserMedia();
         }
-    }, [audio, video])
+    }, [audio, video]);
 
     let getMedia = () => {
         setVideo(videoAvailable);
         setAudio(audioAvailable);
-        connectToSocketServer();
-    }
+    };
 
-  return (
+    return (
         <div>
             {askForUsername === true ?
-            
-                <div>
-
-                <h2>Enter into Lobby</h2>
-                <TextField id="outlined-basic" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" /> 
-                <Button variant="contained" onClick={connect}>Connect</Button>
 
                 <div>
-                    <video ref={localVideoRef} autoPlay muted></video>
+
+                    <h2>Enter into Lobby</h2>
+
+                    <TextField
+                        id="outlined-basic"
+                        label="Username"
+                        value={username}
+                        onChange={e => setUsername(e.target.value)}
+                        variant="outlined"
+                    />
+
+                    <Button
+                        variant="contained"
+                        onClick={getUserMedia}
+                    >
+                        Connect
+                    </Button>
+
+                    <div>
+                        <video
+                            ref={localVideoRef}
+                            autoPlay
+                            muted
+                        ></video>
+                    </div>
+
                 </div>
 
-
-                </div> : <></>
+                : <></>
             }
 
         </div>
-
-    )
-}
+    );
 }
