@@ -93,6 +93,20 @@ export default function VideoMeetComponent() {
         getPermissions();
     }, [])
 
+    let GetUserMedia = () => {
+        if((video && videoAvailable) || (audio && audioAvailable)   ){
+            navigator.mediaDevices.getUserMedia({video: video, audio: audio })
+            .then(()=>{})
+            .then((stream)=>{})
+            .catch((e)=>{console.log(e)})
+    } else{
+        try {
+            
+        } catch (error) {
+            
+        }
+    }
+
     useEffect(() => {
         if(video !== undefined && audio !== undefined){
             getUserMedia();
