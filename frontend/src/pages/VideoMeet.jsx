@@ -93,15 +93,20 @@ export default function VideoMeetComponent() {
         getPermissions();
     }, [])
 
+    let getUserMediaSuccess = (stream) => {
+        window.localStream = stream;
+    }
+
     let GetUserMedia = () => {
         if((video && videoAvailable) || (audio && audioAvailable)   ){
             navigator.mediaDevices.getUserMedia({video: video, audio: audio })
-            .then(()=>{})
+            .then((getUserMediaSuccess)=>{})
             .then((stream)=>{})
             .catch((e)=>{console.log(e)})
     } else{
         try {
-            
+            let tracks = localVideoRef.current.srcObject.getTracks();
+            tracks.forEach(track => track.stop());
         } catch (error) {
             
         }
@@ -127,7 +132,7 @@ export default function VideoMeetComponent() {
 
                 <h2>Enter into Lobby</h2>
                 <TextField id="outlined-basic" label="Username" value={username} onChange={e => setUsername(e.target.value)} variant="outlined" /> 
-                <Button variant="contained">Connect</Button>
+                <Button variant="contained" onClick={connect}>Connect</Button>
 
                 <div>
                     <video ref={localVideoRef} autoPlay muted></video>
@@ -135,9 +140,10 @@ export default function VideoMeetComponent() {
 
 
                 </div> : <></>
-        }
+            }
 
         </div>
 
     )
+}
 }
