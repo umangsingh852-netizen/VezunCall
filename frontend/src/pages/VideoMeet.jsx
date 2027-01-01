@@ -143,7 +143,7 @@ export default function VideoMeetComponent() {
     }
 
 let addMessage = () => {
-    
+
 }
 
     let connectToSocketServer = () => {
@@ -154,10 +154,14 @@ let addMessage = () => {
             socketIdRef.current = socketRef.current.id;
 
             socketRef.current.on("chat-message", addMessage);
-        });
+
+            socketRef.current.on("user-left", (id) => {
+
+        })
 
 
-    }
+    })
+}
 
     let getMedia = () => {
         setVideo(videoAvailable);
@@ -201,5 +205,5 @@ let addMessage = () => {
             }
 
         </div>
-    );
+    )
 }
