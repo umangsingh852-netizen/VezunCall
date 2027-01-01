@@ -89,6 +89,10 @@ export default function VideoMeetComponent() {
         }
     };
 
+    const connect = () => {
+        setAskForUsername(false);
+    };
+
     useEffect(() => {
         getPermissions();
     }, []);
@@ -157,7 +161,7 @@ export default function VideoMeetComponent() {
 
                     <Button
                         variant="contained"
-                        onClick={getUserMedia}
+                        onClick={connect}
                     >
                         Connect
                     </Button>
