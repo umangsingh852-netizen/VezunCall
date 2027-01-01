@@ -138,6 +138,15 @@ export default function VideoMeetComponent() {
         }
     }, [audio, video]);
 
+    
+
+    let connectToSocketServer = () => {
+        socketRef.current = io.connect(server_url, {secure: false});
+        socketRef.current.on('signal', gotMessageFromServer);
+
+
+    }
+
     let getMedia = () => {
         setVideo(videoAvailable);
         setAudio(audioAvailable);
