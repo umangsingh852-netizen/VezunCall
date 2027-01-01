@@ -23,7 +23,7 @@ export default function VideoMeetComponent() {
     let [videoAvailable, setVideoAvailable] = useState(true);
     let [audioAvailable, setAudioAvailable] = useState(true);
 
-    let [video, setVideo] = useState();
+    let [video, setVideo] = useState([]);
     let [audio, setAudio] = useState();
     let [screen, setScreen] = useState();
     let [showModal, setModal] = useState();
@@ -156,8 +156,29 @@ let addMessage = () => {
             socketRef.current.on("chat-message", addMessage);
 
             socketRef.current.on("user-left", (id) => {
+                setVideo((video) => video.filter((video) => video.socketId !== id));
+            })
 
-        })
+            socketRef.current.on("user-joined", (id, clients) => {
+                clients.forEach((socketListId) => {
+
+                    connections[socketListId] = new RTCPeerConnection(peerConfigConnections)
+
+                    connections[socketListId].onicecandidate = (event) => {
+                        if (event.candidate !== null) {
+                            socketRef.current.emit("signal", socketListId, JSON.stringify({ 'ice': event.candidate }));
+                        }
+            }
+
+            // connections[socketListId].onaddStream = (event) => {
+
+            //     let videoExists = videoRef.current.find((video) => video.socketId === socketListId);
+
+            //     if (videoExists) {
+                    
+
+
+            // }
 
 
     })
