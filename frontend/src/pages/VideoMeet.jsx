@@ -16,7 +16,7 @@ const peerConfigConnections = {
 export default function VideoMeetComponent() {
 
     var socketRef = useRef();
-    let sockertIdRef = useRef();
+    let socketIdRef = useRef();
 
     let localVideoRef = useRef();
 
@@ -138,11 +138,23 @@ export default function VideoMeetComponent() {
         }
     }, [audio, video]);
 
+    let gotMessageFromServer = (fromId, message) => {
+
+    }
+
+let addMessage = () => {
     
+}
 
     let connectToSocketServer = () => {
         socketRef.current = io.connect(server_url, {secure: false});
         socketRef.current.on('signal', gotMessageFromServer);
+        socketRef.current.on('connect', () => {
+            socketRef.current.emit('join-call', window.location.href)
+            socketIdRef.current = socketRef.current.id;
+
+            socketRef.current.on("chat-message", addMessage);
+        });
 
 
     }
