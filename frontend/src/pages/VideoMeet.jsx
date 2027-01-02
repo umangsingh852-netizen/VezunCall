@@ -206,11 +206,15 @@ export default function VideoMeetComponent() {
                                 const updatedVideos = [...videos, newVideo];
                                 videoRef.current = updatedVideos;
                                 return updatedVideos;
-                            })
-
-
+                            });
                         }
                     };
+
+                    if(window.localStream !== undefined && window.localStream !== null) {
+                        connections[socketListId].addStream(window.localStream);
+                    }else{
+                        // let blackSilence
+                    }
                 });
             });
         });
