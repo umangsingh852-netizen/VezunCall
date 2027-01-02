@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 import "../styles/videoComponent.css";
 import TextField from '@mui/material/TextField';
@@ -201,7 +200,8 @@ export default function VideoMeetComponent() {
                                 stream: event.stream,
                                 autoPlay: true,
                                 playsInline: true
-                            }
+                            };
+
                             setVideos(videos => {
                                 const updatedVideos = [...videos, newVideo];
                                 videoRef.current = updatedVideos;
@@ -210,27 +210,33 @@ export default function VideoMeetComponent() {
                         }
                     };
 
-                    if(window.localStream !== undefined && window.localStream !== null) {
+                    if (window.localStream !== undefined && window.localStream !== null) {
                         connections[socketListId].addStream(window.localStream);
-                    }else{
+                    } else {
                         // let blackSilence
                     }
-                })
+                });
 
-                if(id === socketIdRef.current){
-                    for(let id2 in connections){
-                        if(id2 === socketIdRef.current) continue
+                if (id === socketIdRef.current) {
+                    for (let id2 in connections) {
+                        if (id2 === socketIdRef.current) continue;
 
-                        try{
-                            connections[id2].addStream(window.localStream)
+                        try {
+                            connections[id2].addStream(window.localStream);
                         } catch (e) {}
 
-                        connections[id2].createOffer().then(description)=> {
+                        connections[id2].createOffer().then((description) => {
                             connections[id2].setLocalDescription(description)
-                            .then(() =. {
-                                socketRef.current.emit("Signal", id2, JSON.stringify({"sdp": connections[id2].localDescription }))
-                            })
-                        }
+                                .then(() => {
+                                    socketRef.current.emit(
+                                        "Signal",
+                                        id2,
+                                        JSON.stringify({
+                                            "sdp": connections[id2].localDescription
+                                        })
+                                    );
+                                });
+                        });
                     }
                 }
             });
