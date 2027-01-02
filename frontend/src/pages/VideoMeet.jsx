@@ -215,7 +215,24 @@ export default function VideoMeetComponent() {
                     }else{
                         // let blackSilence
                     }
-                });
+                })
+
+                if(id === socketIdRef.current){
+                    for(let id2 in connections){
+                        if(id2 === socketIdRef.current) continue
+
+                        try{
+                            connections[id2].addStream(window.localStream)
+                        } catch (e) {}
+
+                        connections[id2].createOffer().then(description)=> {
+                            connections[id2].setLocalDescription(description)
+                            .then(() =. {
+                                socketRef.current.emit("Signal", id2, JSON.stringify({"sdp": connections[id2].localDescription }))
+                            })
+                        }
+                    }
+                }
             });
         });
     };
