@@ -235,7 +235,8 @@ export default function VideoMeetComponent() {
                                             "sdp": connections[id2].localDescription
                                         })
                                     );
-                                });
+                                })
+                                .catch(e => console.log(e))
                         });
                     }
                 }
