@@ -191,8 +191,22 @@ export default function VideoMeetComponent() {
                                         ? { ...video, stream: event.stream }
                                         : video
                                 );
+                                videoRef.current = updatedVideos;
+                                return updatedVideos;
                             });
                         } else {
+
+                            let newVideo = {
+                                socketId: socketListId,
+                                stream: event.stream,
+                                autoPlay: true,
+                                playsInline: true
+                            }
+                            setVideos(videos => {
+                                const updatedVideos = [...videos, newVideo];
+                                videoRef.current = updatedVideos;
+                                return updatedVideos;
+                            })
 
 
                         }
